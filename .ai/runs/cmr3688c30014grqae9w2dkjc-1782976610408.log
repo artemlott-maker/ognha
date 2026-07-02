@@ -1,0 +1,70 @@
+=== Cockpit Agent Run ===
+Task: cmr3688c30014grqae9w2dkjc
+Mode: plan
+Branch: plan/e9w2dkjc
+Agent: claude-code
+Provider: claude
+Started: 2026-07-02T07:16:50.408Z
+===
+
+Command: /Users/art/.bun/bin/claude --print --allowedTools Read,Bash
+(prompt via stdin, 2350 chars)
+
+## 1) Краткий анализ
+
+`index3.html` — это минимальный, самодостаточный HTML5-файл (11 строк): `<!doctype html>`, `<html lang="ru">`, `head` с `charset`, `viewport` и `title`, `body` с одним `<h1>`. Никаких зависимостей, сборки или скриптов. Задача — создать `index4.html` в корне по этому же шаблону, заменив упоминания «Index3» на «Index4».
+
+Проверка acceptance criteria по эталону:
+- charset UTF-8 ✅ (есть в index3)
+- viewport ✅ (есть в index3)
+- непустой title с упоминанием Index4 → нужно заменить `Index3` → `Index4`
+- `<h1>Index4</h1>` → заменить текст
+- index3.html и public/index.html не трогать ✅ (index4 — новый файл)
+
+Файл `index4.html` входит в единственный allowed-scope. Всё в рамках.
+
+## 2) Декомпозиция на шаги (для IMPLEMENT-режима)
+
+1. Создать новый файл `index4.html` в корне проекта.
+2. Скопировать структуру `index3.html`, заменив:
+   - `<title>Index3 — Базовая страница</title>` → `<title>Index4 — Базовая страница</title>`
+   - `<h1>Index3</h1>` → `<h1>Index4</h1>`
+3. Сохранить `lang="ru"`, оба мета-тега и общий формат/отступы идентичными эталону.
+4. Не создавать и не трогать никакие другие файлы.
+
+Предлагаемое содержимое:
+```html
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Index4 — Базовая страница</title>
+</head>
+<body>
+  <h1>Index4</h1>
+</body>
+</html>
+```
+
+## 3) Acceptance criteria (сопоставление)
+
+- [ ] `index4.html` присутствует в корне репозитория.
+- [ ] Валидная HTML5-структура: `<!doctype html>`, `html`, `head`, `body`.
+- [ ] В `head`: `<meta charset="UTF-8">`, `<meta name="viewport" ...>`, непустой `<title>` с «Index4».
+- [ ] В `body`: `<h1>Index4</h1>`.
+- [ ] `index3.html` и `public/index.html` не изменены (проверяется через `git status` / diff — должен появиться только новый untracked-файл).
+
+## 4) Риски
+
+- **Очень низкие.** Изолированный статический файл, нет сборки, нет зависимостей, нет прод-настроек.
+- **Возможная опечатка** в подстановке «Index4» (например, оставить «Index3») — снимается вычиткой перед сохранением.
+- **Кодировка файла** — сохранять как UTF-8 (в файле только ASCII-текст, риск минимален).
+- **Соблюдение forbidden-списка** — не редактировать `functions/[[path]].ts`, `public/index.html`, `index3.html`, файлы в `.ai/`. План их не затрагивает.
+
+---
+
+Готово к переходу в IMPLEMENT-режим — реализация тривиальна и укладывается в один шаг создания файла. Код не менялся, файлы не создавались.
+
+=== EXIT CODE 0 ===
+Finished: 2026-07-02T07:17:18.222Z
